@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center space-y-6 transform transition-all hover:scale-105">
+        <div class="inline-block p-4 bg-blue-100 rounded-full mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-2m0 0V4m0 14l4-2M10 4v16M4 8l4-2m0 0v12m0-12l4 2m4-2l4 2m0 0v12m0-12l-4-2" />
+            </svg>
+        </div>
+        
+        <h1 class="text-3xl font-bold text-slate-800 tracking-tight">
+            Hello, World!
+        </h1>
+        
+        <p class="text-slate-600 leading-relaxed">
+            Welcome to your very first line of HTML. This page is styled using Tailwind CSS and is ready for your next big idea.
+        </p>
+
+        <div class="pt-4">
+            <button id="celebrateBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 shadow-md">
+                Click to Celebrate!
+            </button>
+        </div>
+
+        <p id="message" class="text-sm text-blue-500 font-medium h-6 opacity-0 transition-opacity duration-300">
+            You just ran your first script! 🎉
+        </p>
+    </div>
+
+    <footer class="mt-8 text-slate-400 text-sm">
+        Built with HTML, Tailwind CSS, and JavaScript
+    </footer>
+
+    <script>
+        const btn = document.getElementById('celebrateBtn');
+        const msg = document.getElementById('message');
+
+        btn.addEventListener('click', () => {
+            msg.style.opacity = '1';
+            btn.textContent = 'Awesome!';
+            btn.classList.replace('bg-blue-600', 'bg-green-500');
+            btn.classList.replace('hover:bg-blue-700', 'hover:bg-green-600');
+            
+            // Optional: reset after 3 seconds
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                btn.textContent = 'Click to Celebrate!';
+                btn.classList.replace('bg-green-500', 'bg-blue-600');
+                btn.classList.replace('hover:bg-green-600', 'hover:bg-blue-700');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
